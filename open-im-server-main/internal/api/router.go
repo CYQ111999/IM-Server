@@ -420,6 +420,9 @@ func GinParseToken(authClient *rpcli.AuthClient) gin.HandlerFunc {
 			c.Set(constant.OpUserPlatform, constant.PlatformIDToName(int(resp.PlatformID)))
 			c.Set(constant.OpUserID, resp.UserID)
 			c.Next()
+
+		default:
+			c.AbortWithStatus(http.StatusMethodNotAllowed)
 		}
 	}
 }
