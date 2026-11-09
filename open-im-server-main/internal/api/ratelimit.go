@@ -66,7 +66,7 @@ func RateLimitMiddleware(config *RateLimiter) gin.HandlerFunc {
 }
 
 func calculateBBRRetryAfter(status bbr.Stat) string {
-	loadRatio := float64(status.CPU) / float64(status.CPU)
+	loadRatio := float64(status.CPU) / float64(status.MaxInFlight)
 
 	if loadRatio < 0.8 {
 		return "1"
